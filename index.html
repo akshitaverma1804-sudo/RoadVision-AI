@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadVision AI - Road Damage Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">🛣️ RoadVision <span>AI</span></div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#inspection">⇧ New Inspection</a>
+            <a href="#results">⌕ Detection Results</a>
+            <a href="#priority">☷ Repair Priority</a>
+            <a href="#reports">▤ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <h4>RoadVision AI</h4>
+            <p>Smart Road Monitoring System</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="topbar">
+            <h3>Road Damage Monitoring</h3>
+            <div class="user">👤 Road Inspector</div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <div class="heading">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor road conditions using AI technology.</p>
+                </div>
+                <a href="#inspection" class="primary-btn">
+                    + New Inspection
+                </a>
+            </div>
+
+            <div class="banner">
+                <div>
+                    <h2>AI-Based Road Damage Detection</h2>
+                    <p>Detect potholes, cracks and road surface damage.</p>
+                    <a href="#inspection">Start Inspection →</a>
+                </div>
+                <div class="banner-icon">🛣️</div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Inspections</p>
+                    <h2>24</h2>
+                    <span>Road surveys recorded</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Damages Detected</p>
+                    <h2>86</h2>
+                    <span>Sample damage records</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Priority</p>
+                    <h2>18</h2>
+                    <span>Urgent attention</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Medium / Low</p>
+                    <h2>68</h2>
+                    <span>Scheduled maintenance</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Damage Distribution</h3>
+
+                <div class="damage-row">
+                    <span>Potholes</span>
+                    <div class="bar"><div style="width:85%"></div></div>
+                    <b>34</b>
+                </div>
+
+                <div class="damage-row">
+                    <span>Longitudinal Cracks</span>
+                    <div class="bar"><div style="width:60%"></div></div>
+                    <b>24</b>
+                </div>
+
+                <div class="damage-row">
+                    <span>Transverse Cracks</span>
+                    <div class="bar"><div style="width:43%"></div></div>
+                    <b>17</b>
+                </div>
+
+                <div class="damage-row">
+                    <span>Alligator Cracks</span>
+                    <div class="bar"><div style="width:28%"></div></div>
+                    <b>11</b>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Inspection -->
+        <section id="inspection">
+            <div class="heading">
+                <div>
+                    <h1>New Inspection</h1>
+                    <p>Upload road images for damage analysis.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Upload Road Image</h3>
+                <p>Select an image from your computer.</p>
+
+                <div class="upload-box">
+                    <div class="upload-icon">☁️</div>
+                    <h3>Upload Road Image</h3>
+                    <p>Choose JPG, PNG or JPEG file</p>
+
+                    <input type="file" id="imageInput" accept="image/*">
+
+                    <div id="imagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Road / Location</label>
+                    <input type="text" id="location"
+                    placeholder="Enter road location">
+                </div>
+
+                <div class="form-group">
+                    <label>Road Category</label>
+                    <select id="roadType">
+                        <option>Highway</option>
+                        <option>State Road</option>
+                        <option>Urban Road</option>
+                        <option>Rural Road</option>
+                    </select>
+                </div>
+
+                <button class="primary-btn" id="analyzeBtn">
+                    Analyze Road Image
+                </button>
+
+                <p class="note">
+                    Demo mode: This frontend does not run the actual AI model yet.
+                </p>
+            </div>
+        </section>
+
+        <!-- Detection Results -->
+        <section id="results">
+            <div class="heading">
+                <div>
+                    <h1>Detection Results</h1>
+                    <p>View road damage analysis results.</p>
+                </div>
+            </div>
+
+            <div class="panel" id="resultPanel">
+                <p>No inspection performed yet.</p>
+                <p>Upload an image and click Analyze Road Image.</p>
+            </div>
+        </section>
+
+        <!-- Repair Priority -->
+        <section id="priority">
+            <div class="heading">
+                <div>
+                    <h1>Repair Priority</h1>
+                    <p>Prioritize damaged roads for maintenance.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Priority Scoring Formula</h3>
+                <h2 class="formula">P = 0.5S + 0.3R + 0.2D</h2>
+                <p>S = Severity | R = Road Importance | D = Damage Density</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Damage</th>
+                            <th>Score</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pothole</td>
+                            <td>0.88</td>
+                            <td><span class="high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Alligator Crack</td>
+                            <td>0.72</td>
+                            <td><span class="high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Transverse Crack</td>
+                            <td>0.51</td>
+                            <td><span class="medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Longitudinal Crack</td>
+                            <td>0.24</td>
+                            <td><span class="low">Low</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports">
+            <div class="heading">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Export road damage reports.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Road Damage Report</h3>
+                <p>Download the sample repair priority report.</p>
+                <button class="primary-btn" id="downloadReport">
+                    Download CSV Report
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 RoadVision AI | Smart Road Monitoring System
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
